@@ -1,0 +1,165 @@
+<Window x:Class="FileSearch.App.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:FileSearch.App"
+ Title="File Search" Icon="Assets/FileSearch.ico" Width="1080" Height="700" MinWidth="660" MinHeight="360" Background="White"
+ FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="13" Loaded="WindowLoaded" Closing="WindowClosing" PreviewKeyDown="WindowKeyDown">
+ <Window.Resources>
+  <ContextMenu x:Key="ColumnMenu" Opened="ColumnMenuOpened"/>
+  <Style x:Key="ResultColumnHeader" TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
+   <Setter Property="ContextMenu" Value="{StaticResource ColumnMenu}"/>
+   <Setter Property="BorderThickness" Value="0,0,0,1"/>
+  </Style>
+  <Style x:Key="ResultCellText" TargetType="TextBlock" BasedOn="{x:Static DataGridTextColumn.DefaultElementStyle}">
+   <Setter Property="VerticalAlignment" Value="Center"/>
+   <Setter Property="Margin" Value="7,0,7,0"/>
+  </Style>
+  <ContextMenu x:Key="ResultMenu" Opened="ResultMenuOpened">
+   <MenuItem Header="打开(_O)" Command="{x:Static local:FileCommands.Open}" InputGestureText="Enter"/>
+   <MenuItem Header="打开所在文件夹(_F)" Command="{x:Static local:FileCommands.Reveal}" InputGestureText="Ctrl+Enter"/>
+   <Separator/>
+   <MenuItem Header="复制文件(_C)" Command="{x:Static local:FileCommands.CopyFiles}" InputGestureText="Ctrl+C"/>
+   <MenuItem Header="复制完整路径(_P)" Command="{x:Static local:FileCommands.CopyPath}" InputGestureText="Ctrl+Shift+C"/>
+   <MenuItem Header="复制文件名(_N)" Command="{x:Static local:FileCommands.CopyName}"/>
+   <MenuItem Header="复制所在目录(_D)" Command="{x:Static local:FileCommands.CopyDirectory}"/>
+   <MenuItem Header="排除目录" Tag="ExcludeDirectories" Visibility="Collapsed"/>
+   <MenuItem Header="只保留指定层数…" Tag="DirectoryDepth" Click="DirectoryDepthClick" Visibility="Collapsed"/>
+   <Separator/>
+   <MenuItem Header="全选(_A)" Command="{x:Static local:FileCommands.SelectAll}" InputGestureText="Ctrl+A"/>
+   <MenuItem Header="反选(_I)" Command="{x:Static local:FileCommands.Invert}"/>
+  </ContextMenu>
+ </Window.Resources>
+ <DockPanel>
+  <Menu DockPanel.Dock="Top">
+   <MenuItem Header="文件(_F)">
+    <MenuItem Header="打开" Command="{x:Static local:FileCommands.Open}" InputGestureText="Enter"/>
+    <MenuItem Header="打开所在文件夹" Command="{x:Static local:FileCommands.Reveal}" InputGestureText="Ctrl+Enter"/>
+    <Separator/><MenuItem Header="退出" Click="ExitClick"/>
+   </MenuItem>
+   <MenuItem Header="编辑(_E)">
+    <MenuItem Header="复制文件(_C)" Command="{x:Static local:FileCommands.CopyFiles}" InputGestureText="Ctrl+C"/>
+    <MenuItem Header="复制完整路径(_P)" Command="{x:Static local:FileCommands.CopyPath}" InputGestureText="Ctrl+Shift+C"/>
+    <MenuItem Header="复制文件名(_N)" Command="{x:Static local:FileCommands.CopyName}"/>
+    <MenuItem Header="复制所在目录(_D)" Command="{x:Static local:FileCommands.CopyDirectory}"/>
+    <Separator/><MenuItem Header="全选(_A)" Command="{x:Static local:FileCommands.SelectAll}" InputGestureText="Ctrl+A"/>
+    <MenuItem Header="反选(_I)" Command="{x:Static local:FileCommands.Invert}"/>
+   </MenuItem>
+   <MenuItem Header="搜索(_S)">
+    <MenuItem x:Name="NameModeItem" Header="仅搜索名称" IsChecked="True" Click="NameModeClick"/>
+    <MenuItem x:Name="ContentModeItem" Header="同时搜索文件内容" IsCheckable="True" Click="ContentModeClick"/>
+    <Separator/><MenuItem x:Name="ScopeMenu" Header="搜索范围" SubmenuOpened="ScopeMenuOpened"/>
+    <MenuItem Header="刷新搜索结果" Click="RefreshClick"/>
+    <Separator/><MenuItem x:Name="PreviousPageItem" Header="上一页" Click="PreviousPageClick" InputGestureText="Ctrl+PageUp" IsEnabled="False"/>
+    <MenuItem x:Name="NextPageItem" Header="下一页" Click="NextPageClick" InputGestureText="Ctrl+PageDown" IsEnabled="False"/>
+   </MenuItem>
+   <MenuItem x:Name="SettingsMenu" Header="设置(_T)">
+    <MenuItem Header="常规…" Click="GeneralSettingsClick"/>
+    <MenuItem Header="索引规则…" Click="IndexRulesSettingsClick"/>
+    <MenuItem Header="关于…" Click="AboutClick"/>
+   </MenuItem>
+  </Menu>
+  <Grid DockPanel.Dock="Top" Margin="8,3,8,10">
+   <TextBox x:Name="SearchBox" Padding="5,3,32,3" FontSize="14"
+     AutomationProperties.Name="搜索文件或文件夹" TextChanged="SearchChanged" PreviewKeyDown="ResultKeyDown" IsEnabled="False"/>
+   <Button HorizontalAlignment="Right" VerticalAlignment="Center" Width="26" Height="26" MinHeight="0" Margin="0,0,3,0" Padding="0"
+     Click="ClearSearchClick" Focusable="False" IsEnabled="{Binding IsEnabled,ElementName=SearchBox}"
+     ToolTip="清空搜索（Esc）" AutomationProperties.Name="清空搜索">
+    <Button.Style><Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+     <Setter Property="Background" Value="Transparent"/>
+     <Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=SearchBox}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers>
+    </Style></Button.Style>
+    <Path Data="M2,2 L10,10 M10,2 L2,10" Stroke="#666666" StrokeThickness="1.5" Width="12" Height="12"/>
+   </Button>
+  </Grid>
+  <Border x:Name="StatusBar" DockPanel.Dock="Bottom" Background="White" BorderThickness="0">
+   <Grid Margin="8,5.5" MinHeight="28">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <TextBlock x:Name="ResultStatus" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+     <StackPanel.Resources>
+      <Style TargetType="Button">
+       <Setter Property="Width" Value="30"/><Setter Property="Height" Value="28"/><Setter Property="Margin" Value="4,0"/>
+       <Setter Property="Foreground" Value="Black"/><Setter Property="Background" Value="Transparent"/>
+       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="Chrome" Background="{TemplateBinding Background}" CornerRadius="4"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#E8E8E8"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.35"/></Trigger></ControlTemplate.Triggers>
+       </ControlTemplate></Setter.Value></Setter>
+      </Style>
+     </StackPanel.Resources>
+     <Button Click="PreviousPageClick" IsEnabled="{Binding IsEnabled,ElementName=PreviousPageItem}" ToolTip="上一页（Ctrl+PageUp）" AutomationProperties.Name="上一页"><Path Data="M8,0 L2,6 L8,12" Stroke="Black" StrokeThickness="1" Width="8" Height="12"/></Button>
+     <TextBlock x:Name="PageStatus" VerticalAlignment="Center" Margin="8,0"/>
+     <Button Click="NextPageClick" IsEnabled="{Binding IsEnabled,ElementName=NextPageItem}" ToolTip="下一页（Ctrl+PageDown）" AutomationProperties.Name="下一页"><Path Data="M2,0 L8,6 L2,12" Stroke="Black" StrokeThickness="1" Width="8" Height="12"/></Button>
+    </StackPanel>
+    <Grid Grid.Column="2" Margin="12,0,0,0">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <TextBlock x:Name="IndexStatus" Text="正在初始化索引…" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+     <ProgressBar x:Name="IndexProgressBar" Grid.Column="1" Width="48" Height="6" Margin="8,0" Minimum="0" Maximum="100" Visibility="Collapsed" AutomationProperties.Name="当前索引阶段进度"/>
+     <TextBlock x:Name="IndexTiming" Grid.Column="2" VerticalAlignment="Center" FontSize="12" Foreground="#666666"/>
+    </Grid>
+   </Grid>
+  </Border>
+  <Border x:Name="ExclusionNoticeBar" DockPanel.Dock="Bottom" Background="#FFF9F2" Padding="8,4" Visibility="Collapsed">
+   <DockPanel>
+    <Button DockPanel.Dock="Right" Content="关闭" Click="DismissExclusionNotice" Margin="8,0,0,0"/>
+    <Button x:Name="UndoExclusionButton" DockPanel.Dock="Right" Content="撤销" Click="UndoExclusionClick"/>
+    <TextBlock x:Name="ExclusionNotice" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+   </DockPanel>
+  </Border>
+  <Border Style="{StaticResource SettingsScrollFrame}" Margin="8,0,8,0">
+  <Grid>
+  <DataGrid x:Name="Results" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
+    CanUserSortColumns="True" Sorting="ResultsSorting" SelectionMode="Extended" SelectionUnit="FullRow" HeadersVisibility="Column"
+    GridLinesVisibility="None" BorderThickness="0" Background="White" RowHeight="28" ColumnHeaderHeight="30"
+    EnableRowVirtualization="True" EnableColumnVirtualization="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel"
+    MouseDoubleClick="ResultDoubleClick" PreviewKeyDown="ResultKeyDown" PreviewMouseRightButtonDown="ResultRightClick"
+    ContextMenu="{StaticResource ResultMenu}" ColumnHeaderStyle="{StaticResource ResultColumnHeader}" AutomationProperties.Name="搜索结果">
+   <DataGrid.CellStyle>
+    <Style TargetType="DataGridCell">
+     <Setter Property="BorderThickness" Value="0"/>
+     <Setter Property="Padding" Value="0"/>
+     <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+   </DataGrid.CellStyle>
+   <DataGrid.Columns>
+    <DataGridTemplateColumn Header="名称" SortMemberPath="Name" Width="260">
+     <DataGridTemplateColumn.HeaderStyle>
+      <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource ResultColumnHeader}"><Setter Property="Padding" Value="31,4,7,4"/></Style>
+     </DataGridTemplateColumn.HeaderStyle>
+     <DataGridTemplateColumn.CellTemplate><DataTemplate>
+      <Grid Margin="7,0,0,0" VerticalAlignment="Center">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+       <local:SystemFileIcon Entry="{Binding}" Width="16" Height="16" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="{Binding Type}"/>
+       <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+      </Grid>
+     </DataTemplate></DataGridTemplateColumn.CellTemplate>
+    </DataGridTemplateColumn>
+    <DataGridTextColumn Header="路径" SortMemberPath="Path" Binding="{Binding Directory}" Width="*" MinWidth="180" ElementStyle="{StaticResource ResultCellText}"/>
+    <DataGridTextColumn Header="大小" SortMemberPath="Size" Binding="{Binding DisplaySize}" Width="90">
+     <DataGridTextColumn.HeaderStyle>
+      <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource ResultColumnHeader}">
+       <Setter Property="HorizontalContentAlignment" Value="Right"/>
+      </Style>
+     </DataGridTextColumn.HeaderStyle>
+     <DataGridTextColumn.ElementStyle>
+      <Style TargetType="TextBlock" BasedOn="{StaticResource ResultCellText}">
+       <Setter Property="TextAlignment" Value="Right"/>
+      </Style>
+     </DataGridTextColumn.ElementStyle>
+    </DataGridTextColumn>
+    <DataGridTextColumn Header="修改时间" SortMemberPath="Modified" Binding="{Binding Modified}" Width="140" ElementStyle="{StaticResource ResultCellText}"/>
+    <DataGridTextColumn Header="磁盘" Binding="{Binding Location}" Width="145" CanUserSort="False" ElementStyle="{StaticResource ResultCellText}"/>
+    <DataGridTextColumn x:Name="SourceColumn" Header="匹配来源" SortMemberPath="Source" Binding="{Binding MatchSource}" Width="100" Visibility="Collapsed" ElementStyle="{StaticResource ResultCellText}"/>
+   </DataGrid.Columns>
+   <DataGrid.RowStyle><Style TargetType="DataGridRow"><Setter Property="ToolTip"><Setter.Value>
+    <ToolTip Background="#FFF9F2" Foreground="Black" BorderBrush="#F0DDC6" BorderThickness="1" Padding="8,4"
+     Content="{Binding PlacementTarget.DataContext.DisplayPath,RelativeSource={RelativeSource Self}}"/>
+   </Setter.Value></Setter></Style></DataGrid.RowStyle>
+  </DataGrid>
+  <StackPanel x:Name="EmptySearchPanel" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20,32,20,8">
+   <TextBlock x:Name="EmptySearchText" Text="正在准备搜索…" TextWrapping="Wrap" TextAlignment="Center"
+     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" AutomationProperties.LiveSetting="Polite"/>
+   <Button x:Name="RetrySearchButton" Content="重试" HorizontalAlignment="Center" Margin="0,10,0,0" Padding="12,3"
+     Visibility="Collapsed" Click="RefreshClick" AutomationProperties.Name="重试文件名搜索"/>
+  </StackPanel>
+  </Grid>
+  </Border>
+ </DockPanel>
+</Window>

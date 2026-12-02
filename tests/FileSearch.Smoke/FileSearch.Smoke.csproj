@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NeedsExtractor>true</NeedsExtractor>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/FileSearch.Ntfs/FileSearch.Ntfs.csproj" />
+    <ProjectReference Include="../../src/FileSearch.Core/FileSearch.Core.csproj" />
+    <ProjectReference Include="../../src/FileSearch.Extractor/FileSearch.Extractor.csproj" />
+  </ItemGroup>
+</Project>

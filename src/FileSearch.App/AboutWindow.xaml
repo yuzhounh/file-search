@@ -1,0 +1,25 @@
+<Window x:Class="FileSearch.App.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="关于 · File Search" Width="392" SizeToContent="Height" ResizeMode="CanMinimize"
+        Icon="Assets/FileSearch.ico" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="White" FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="13">
+ <StackPanel Margin="28,24">
+  <StackPanel Orientation="Horizontal">
+   <Image x:Name="AboutLogo" Source="{StaticResource FileSearchBrandImage}" Width="48" Height="48" Margin="0,0,14,0"/>
+   <StackPanel VerticalAlignment="Center">
+    <TextBlock Text="File Search" FontSize="24" FontWeight="SemiBold"/>
+    <TextBlock x:Name="VersionText" Margin="0,3,0,0"/>
+   </StackPanel>
+  </StackPanel>
+  <TextBlock Margin="0,20,0,0" TextWrapping="Wrap" LineHeight="21">
+   文件名搜索由 Everything 提供。要搜索正文，请在“设置 → 索引规则”中为指定目录开启内容检索。
+  </TextBlock>
+  <DockPanel Margin="0,22,0,0" LastChildFill="False">
+   <TextBlock VerticalAlignment="Center">
+    <Hyperlink x:Name="UserGuideLink" NavigateUri="https://yuzhounh.github.io/file-search/" RequestNavigate="OpenGuide">使用说明</Hyperlink>
+   </TextBlock>
+   <Button DockPanel.Dock="Right" Content="关闭" IsCancel="True" Click="CloseAbout" MinWidth="64" Margin="0"/>
+  </DockPanel>
+ </StackPanel>
+</Window>

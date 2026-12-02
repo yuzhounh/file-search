@@ -1,0 +1,11 @@
+<Project>
+  <Target Name="CopyExtractor" AfterTargets="Build" Condition="'$(NeedsExtractor)' == 'true'">
+    <MSBuild Projects="$(MSBuildThisFileDirectory)src/FileSearch.Extractor/FileSearch.Extractor.csproj" Targets="GetTargetPath" Properties="Configuration=$(Configuration);TargetFramework=net10.0">
+      <Output TaskParameter="TargetOutputs" ItemName="ExtractorAssembly" />
+    </MSBuild>
+    <PropertyGroup><ExtractorDirectory>@(ExtractorAssembly->'%(RootDir)%(Directory)')</ExtractorDirectory></PropertyGroup>
+    <Error Condition="'$(ExtractorDirectory)' == '' Or !Exists('$(ExtractorDirectory)FileSearch.Extractor.dll')" Text="Cannot locate the built FileSearch.Extractor output." />
+    <ItemGroup Condition="'$(ExtractorDirectory)' != ''"><ExtractorFiles Include="$(ExtractorDirectory)**/*" /></ItemGroup>
+    <Copy SourceFiles="@(ExtractorFiles)" DestinationFiles="@(ExtractorFiles->'$(OutDir)Extractor/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

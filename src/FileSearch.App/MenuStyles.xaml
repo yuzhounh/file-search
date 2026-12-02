@@ -1,0 +1,76 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <SolidColorBrush x:Key="MenuSurface" Color="#FAFAFA"/>
+ <Style TargetType="ContextMenu">
+  <Setter Property="Background" Value="{DynamicResource MenuSurface}"/>
+  <Setter Property="BorderBrush" Value="#D5D5D5"/><Setter Property="BorderThickness" Value="1"/>
+  <Setter Property="Padding" Value="3"/><Setter Property="FontSize" Value="13"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ContextMenu">
+   <Border CornerRadius="5" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}">
+    <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto"><ItemsPresenter Grid.IsSharedSizeScope="True" KeyboardNavigation.DirectionalNavigation="Cycle"/></ScrollViewer>
+   </Border>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="Menu">
+  <Setter Property="Background" Value="White"/><Setter Property="Padding" Value="2,0"/>
+ </Style>
+ <Style TargetType="Separator">
+  <Setter Property="Margin" Value="26,4,6,4"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Separator"><Border Height="1" Background="#DEDEDE"/></ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="MenuItem">
+  <Setter Property="Foreground" Value="#202020"/><Setter Property="Padding" Value="7,5"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="MenuItem">
+   <Grid SnapsToDevicePixels="True">
+    <Border x:Name="ItemBorder" Background="Transparent" CornerRadius="4" Padding="{TemplateBinding Padding}">
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition x:Name="CheckColumn" Width="22"/><ColumnDefinition Width="Auto" SharedSizeGroup="MenuHeader"/><ColumnDefinition x:Name="GapColumn" Width="28"/><ColumnDefinition Width="Auto" SharedSizeGroup="MenuGesture"/><ColumnDefinition x:Name="ArrowColumn" Width="18"/></Grid.ColumnDefinitions>
+      <TextBlock x:Name="Check" Text="✓" Visibility="Collapsed" VerticalAlignment="Center"/>
+      <ContentPresenter Grid.Column="1" ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center"/>
+      <TextBlock x:Name="Gesture" Grid.Column="3" Text="{TemplateBinding InputGestureText}" Foreground="#666666" VerticalAlignment="Center"/>
+      <TextBlock x:Name="Arrow" Grid.Column="4" Text="›" FontSize="18" HorizontalAlignment="Right" Visibility="Collapsed" VerticalAlignment="Center"/>
+     </Grid>
+    </Border>
+    <Popup x:Name="PART_Popup" Placement="Right" HorizontalOffset="-1" VerticalOffset="-4" IsOpen="{Binding IsSubmenuOpen,RelativeSource={RelativeSource TemplatedParent}}" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+     <Border CornerRadius="5" Background="{DynamicResource MenuSurface}" BorderBrush="#D5D5D5" BorderThickness="1" Padding="3" Margin="0,0,5,6">
+      <Border.Effect><DropShadowEffect BlurRadius="7" ShadowDepth="2" Opacity="0.15"/></Border.Effect>
+      <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto"><ItemsPresenter Grid.IsSharedSizeScope="True" KeyboardNavigation.DirectionalNavigation="Cycle"/></ScrollViewer>
+     </Border>
+    </Popup>
+   </Grid>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="ItemBorder" Property="Background" Value="#E9EEF5"/></Trigger>
+    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="ItemBorder" Property="Background" Value="#E9EEF5"/></Trigger>
+    <Trigger Property="IsChecked" Value="True"><Setter TargetName="Check" Property="Visibility" Value="Visible"/></Trigger>
+    <Trigger Property="HasItems" Value="True"><Setter TargetName="Arrow" Property="Visibility" Value="Visible"/></Trigger>
+    <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="#999999"/><Setter TargetName="Gesture" Property="Foreground" Value="#AAAAAA"/></Trigger>
+    <Trigger Property="Role" Value="TopLevelHeader">
+     <Setter TargetName="PART_Popup" Property="Placement" Value="Bottom"/><Setter TargetName="PART_Popup" Property="VerticalOffset" Value="0"/>
+     <Setter TargetName="CheckColumn" Property="Width" Value="0"/><Setter TargetName="GapColumn" Property="Width" Value="0"/><Setter TargetName="ArrowColumn" Property="Width" Value="0"/>
+    </Trigger>
+    <Trigger Property="Role" Value="TopLevelItem">
+     <Setter TargetName="CheckColumn" Property="Width" Value="0"/><Setter TargetName="GapColumn" Property="Width" Value="0"/><Setter TargetName="ArrowColumn" Property="Width" Value="0"/>
+    </Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="DataGridColumnHeader">
+  <Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#202020"/>
+  <Setter Property="BorderThickness" Value="0,0,1,1"/>
+  <Setter Property="Padding" Value="7,4"/><Setter Property="HorizontalContentAlignment" Value="Left"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="DataGridColumnHeader">
+   <Grid Background="{TemplateBinding Background}">
+    <Border BorderBrush="#EEEEEE" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+     <DockPanel><TextBlock x:Name="SortArrow" DockPanel.Dock="Right" Margin="5,0,0,0" FontSize="{TemplateBinding FontSize}" VerticalAlignment="Center"/>
+      <ContentPresenter RecognizesAccessKey="True" VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+     </DockPanel>
+    </Border>
+    <Thumb x:Name="PART_LeftHeaderGripper" Width="4" HorizontalAlignment="Left" Cursor="SizeWE"><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="Transparent"/></ControlTemplate></Thumb.Template></Thumb>
+    <Thumb x:Name="PART_RightHeaderGripper" Width="4" HorizontalAlignment="Right" Cursor="SizeWE"><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="Transparent"/></ControlTemplate></Thumb.Template></Thumb>
+   </Grid>
+   <ControlTemplate.Triggers>
+    <Trigger Property="SortDirection" Value="Ascending"><Setter TargetName="SortArrow" Property="Text" Value="↑"/></Trigger>
+    <Trigger Property="SortDirection" Value="Descending"><Setter TargetName="SortArrow" Property="Text" Value="↓"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+</ResourceDictionary>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">File Search</title>
+  <desc id="desc">A simple white magnifying glass on a warm orange rounded square.</desc>
+  <defs>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB34A"/>
+      <stop offset="1" stop-color="#EB8723"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(256 0) scale(-1 1)">
+  <rect width="256" height="256" rx="56" fill="url(#amber)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+    <path d="M145 145L195 195" stroke-width="20"/>
+    <circle cx="108" cy="108" r="50" stroke-width="18"/>
+  </g>
+  </g>
+</svg>

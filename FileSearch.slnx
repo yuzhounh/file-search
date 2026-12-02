@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="src/FileSearch.Ntfs/FileSearch.Ntfs.csproj" />
+  <Project Path="src/FileSearch.NtfsProbe/FileSearch.NtfsProbe.csproj" />
+  <Project Path="src/FileSearch.Contracts/FileSearch.Contracts.csproj" />
+  <Project Path="src/FileSearch.Extractor/FileSearch.Extractor.csproj" />
+  <Project Path="src/FileSearch.Core/FileSearch.Core.csproj" />
+  <Project Path="src/FileSearch.App/FileSearch.App.csproj" />
+  <Project Path="tests/FileSearch.Smoke/FileSearch.Smoke.csproj" />
+  <Project Path="tests/FileSearch.UiSmoke/FileSearch.UiSmoke.csproj" />
+</Solution>

@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+tmp/
+results/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+results/ntfs-prototype/**/mft-first-batch.json
+results/ntfs-prototype/**/path-validation.*.json
+.vs/
+backups/
+*.dmp

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>FileSearch</AssemblyName>
+    <Version>0.14.0</Version>
+    <ApplicationIcon>Assets/FileSearch.ico</ApplicationIcon>
+    <NeedsExtractor>true</NeedsExtractor>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Resource Include="Assets/FileSearch.ico" />
+    <Content Include="ThirdParty/Everything/Everything64.dll" Link="Everything64.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="ThirdParty/Everything/LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../FileSearch.Core/FileSearch.Core.csproj" />
+    <ProjectReference Include="../FileSearch.Extractor/FileSearch.Extractor.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

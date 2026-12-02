@@ -1,0 +1,65 @@
+<Application x:Class="FileSearch.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:FileSearch.App" ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="MenuStyles.xaml"/><ResourceDictionary Source="ScrollStyles.xaml"/></ResourceDictionary.MergedDictionaries>
+        <SolidColorBrush x:Key="Accent" Color="#2864D7"/>
+        <!-- Same editable geometry and gradient as Assets/FileSearch.svg; stays sharp at any DPI. -->
+        <DrawingImage x:Key="FileSearchBrandImage"><DrawingImage.Drawing><DrawingGroup>
+            <DrawingGroup.Transform><MatrixTransform Matrix="-1,0,0,1,256,0"/></DrawingGroup.Transform>
+            <GeometryDrawing><GeometryDrawing.Brush><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#FFB34A" Offset="0"/><GradientStop Color="#EB8723" Offset="1"/></LinearGradientBrush></GeometryDrawing.Brush>
+                <GeometryDrawing.Geometry><RectangleGeometry Rect="0,0,256,256" RadiusX="56" RadiusY="56"/></GeometryDrawing.Geometry></GeometryDrawing>
+            <GeometryDrawing Geometry="M145,145 L195,195"><GeometryDrawing.Pen><Pen Brush="White" Thickness="20" StartLineCap="Round" EndLineCap="Round"/></GeometryDrawing.Pen></GeometryDrawing>
+            <GeometryDrawing><GeometryDrawing.Geometry><EllipseGeometry Center="108,108" RadiusX="50" RadiusY="50"/></GeometryDrawing.Geometry>
+                <GeometryDrawing.Pen><Pen Brush="White" Thickness="18"/></GeometryDrawing.Pen></GeometryDrawing>
+        </DrawingGroup></DrawingImage.Drawing></DrawingImage>
+        <Style TargetType="DataGrid"><Setter Property="local:DataGridHeaderLine.IsEnabled" Value="True"/></Style>
+        <Style x:Key="SettingsScrollFrame" TargetType="Border">
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="BorderBrush" Value="#DDE3EA"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Padding" Value="3"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="Background" Value="#F3F5F7"/>
+            <Setter Property="Foreground" Value="#344054"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+                <Border x:Name="Chrome" CornerRadius="5" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#E9EEF5"/></Trigger>
+                    <Trigger Property="IsPressed" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#DDE6F2"/></Trigger>
+                    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource Accent}"/></Trigger>
+                    <Trigger Property="IsDefaulted" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource Accent}"/></Trigger>
+                    <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="#98A2B3"/><Setter TargetName="Chrome" Property="Background" Value="#F8F9FA"/></Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#DDE3EA"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
+                <Border x:Name="Chrome" CornerRadius="5" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                    <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="#B8C5D6"/></Trigger>
+                    <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource Accent}"/></Trigger>
+                    <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="#98A2B3"/><Setter TargetName="Chrome" Property="Background" Value="#F8F9FA"/></Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
