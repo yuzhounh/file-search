@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/file-search.jpg" width="800" alt="File Search 的完整窗口，显示用示例文件进行搜索后的结果">
+  <img src="docs/images/file-search.png" width="800" alt="File Search 的完整窗口，显示用示例文件进行搜索后的结果">
 </p>
 
 ## 功能特点
