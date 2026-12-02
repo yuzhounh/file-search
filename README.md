@@ -1,9 +1,12 @@
-# File Search
+<p align="center"><img src="src/FileSearch.App/Assets/FileSearch.svg" alt="" width="96" height="96"></p>
+<h1 align="center">File Search</h1>
 
 File Search 是 Windows 文件搜索工具。它通过 Everything 快速查找文件和文件夹，并可对指定目录启用本地正文索引。
 
 - [下载 0.14.0](https://github.com/yuzhounh/file-search/releases/tag/v0.14.0)
 - [网页版使用说明](https://yuzhounh.github.io/file-search/) · [Markdown 手册](docs/usage.md)
+
+![File Search 主窗口显示搜索结果（示例数据）](docs/images/file-search.png)
 
 ## 快速开始
 
